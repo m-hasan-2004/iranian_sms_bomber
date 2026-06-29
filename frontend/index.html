@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Bomber</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 data-i18n="title">SMS Bomber</h1>
+                    <p class="subtitle" data-i18n="subtitle">Penetration Testing Tool</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="conn-status" id="conn-status">
+                    <span class="conn-dot"></span>
+                    <span data-i18n="checking">Checking...</span>
+                </div>
+                <button class="icon-btn" id="btn-lang" title="Toggle Language">
+                    <span class="lang-label">EN</span>
+                </button>
+                <button class="icon-btn" id="btn-theme" title="Toggle Theme">
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Legal Notice -->
+        <div class="notice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span data-i18n="legal"></span>
+        </div>
+
+        <!-- Connection Banner (shown when server is down) -->
+        <div class="conn-banner hidden" id="conn-banner">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+                <strong data-i18n="server_down_title">Server not running</strong>
+                <p data-i18n="server_down_msg">Run <code>python backend/server.py</code> then reload this page.</p>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" data-tab="simple" data-i18n="tab_simple">Simple</button>
+            <button class="tab" data-tab="advanced" data-i18n="tab_advanced">Advanced</button>
+        </div>
+
+        <!-- Simple Tab -->
+        <div class="tab-content active" id="tab-simple">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label data-i18n="label_numbers">Target Numbers</label>
+                    <input type="text" id="simple-numbers" placeholder="e.g. 9125531546 9131234567" autocomplete="off">
+                    <span class="hint" data-i18n="hint_numbers"></span>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_rounds">Rounds</label>
+                    <input type="number" id="simple-rounds" value="1" min="1" max="100">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_threads">Threads</label>
+                    <input type="number" id="simple-threads" value="10" min="1" max="100">
+                </div>
+            </div>
+        </div>
+
+        <!-- Advanced Tab -->
+        <div class="tab-content" id="tab-advanced">
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label data-i18n="label_numbers">Target Numbers</label>
+                    <input type="text" id="adv-numbers" placeholder="e.g. 9125531546 9131234567" autocomplete="off">
+                    <span class="hint" data-i18n="hint_numbers"></span>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_rounds">Rounds</label>
+                    <input type="number" id="adv-rounds" value="1" min="1" max="100">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_threads">Threads</label>
+                    <input type="number" id="adv-threads" value="10" min="1" max="100">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_timeout">Timeout (s)</label>
+                    <input type="number" id="adv-timeout" value="5" min="1" max="30">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_delay">Delay (s)</label>
+                    <input type="number" id="adv-delay" value="0.05" min="0" max="5" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="label_pause">Pause Between Numbers (s)</label>
+                    <input type="number" id="adv-pause" value="1.0" min="0" max="60" step="0.1">
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                    <span data-i18n="service_count">Service Count</span>
+                </div>
+                <p id="service-count" data-i18n="checking_services">Checking...</p>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <div class="action-bar">
+            <button class="btn-start" id="btn-start">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span data-i18n="btn_start">Start</span>
+            </button>
+            <button class="btn-stop hidden" id="btn-stop">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                <span data-i18n="btn_stop">Stop</span>
+            </button>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="results-panel hidden" id="results-panel">
+            <div class="results-header">
+                <h2 data-i18n="results">Results</h2>
+                <span class="job-status" id="job-status" data-i18n="status_running">Running...</span>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-bar-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-value" id="stat-sent">0</span>
+                    <span class="stat-label" data-i18n="stat_sent">Total Sent</span>
+                </div>
+                <div class="stat-card stat-success">
+                    <span class="stat-value" id="stat-success">0</span>
+                    <span class="stat-label" data-i18n="stat_ok">Successful</span>
+                </div>
+                <div class="stat-card stat-fail">
+                    <span class="stat-value" id="stat-failed">0</span>
+                    <span class="stat-label" data-i18n="stat_fail">Failed</span>
+                </div>
+                <div class="stat-card stat-rate">
+                    <span class="stat-value" id="stat-rate">0%</span>
+                    <span class="stat-label" data-i18n="stat_rate">Success Rate</span>
+                </div>
+            </div>
+
+            <!-- Live Log -->
+            <div class="log-container">
+                <div class="log-header">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                    <span data-i18n="live_output">Live Output</span>
+                </div>
+                <div class="log-output" id="log-output"></div>
+            </div>
+
+            <!-- Per-number Results -->
+            <div class="number-results hidden" id="number-results"></div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <span data-i18n="footer">MIT License &mdash; For authorized security testing only</span>
+        </footer>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

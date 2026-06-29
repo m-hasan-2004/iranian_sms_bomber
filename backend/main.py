@@ -123,9 +123,9 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python main.py 9125531546
-  python main.py 9125531546 9131234567 9171111111
-  python main.py 9125531546 9131234567 --rounds 3 --threads 20 --timeout 4
+  python main.py 9171111111
+  python main.py 9131234567 9171111111
+  python main.py 9171111111 9131234567 --rounds 3 --threads 20 --timeout 4
         """)
     parser.add_argument("numbers", nargs="+", help="One or more Iranian phone numbers (any format: 0912..., +98..., 912...)")
     parser.add_argument("--rounds", type=int, default=1, help="Number of rounds per number (default: 1)")
