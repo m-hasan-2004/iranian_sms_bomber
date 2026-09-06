@@ -87,7 +87,7 @@ This tool can be used in **two ways**:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/void/ir-sms-bomber.git
+git clone https://github.com/m-hasan-2004/ir-sms-bomber.git
 cd ir-sms-bomber
 ```
 
@@ -117,19 +117,19 @@ The CLI scripts in `backend/` work completely standalone without any web server 
 One number, one round, 10 threads (default):
 
 ```bash
-python backend/main.py 9125531546
+python backend/main.py 9125731546
 ```
 
 ### Multiple Numbers
 
 ```bash
-python backend/main.py 9125531546 9131234567 9171111111
+python backend/main.py 9125539546 9131234567 9171111111
 ```
 
 ### Full Options
 
 ```bash
-python backend/main.py 9125531546 9131234567 --rounds 3 --threads 20 --timeout 4 --delay 0.1 --pause 3
+python backend/main.py 9125591546 9131234567 --rounds 3 --threads 20 --timeout 4 --delay 0.1 --pause 3
 ```
 
 ### Command-line Arguments
@@ -279,7 +279,7 @@ TARGETING 2 NUMBER(S)
 Rounds per number: 2 | Threads: 10 | Timeout: 5s
 ============================================================
 
->>> Processing number 1/2: 9125531546
+>>> Processing number 1/2: 9125531596
 
 ============================================================
 Target: 09125531546  |  Rounds: 2  |  Threads: 10  |  Timeout: 5s
